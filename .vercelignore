@@ -1,0 +1,7 @@
+database
+storage
+app/cli
+.git
+.github
+README.md
+*.sql

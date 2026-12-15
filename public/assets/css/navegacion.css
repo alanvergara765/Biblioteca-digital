@@ -1,0 +1,257 @@
+/* Archivo: public/assets/css/navegacion.css
+   Estilos de las pantallas de navegación: migas, títulos y documentos. */
+
+/* ---------- Camino de migas ---------- */
+.migas ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0 0 1.2rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+}
+.migas li + li::before {
+    content: "›";
+    margin-right: 0.3rem;
+    color: var(--texto-suave);
+}
+.migas a { text-decoration: none; font-weight: 600; }
+.migas a:hover { text-decoration: underline; }
+.migas [aria-current="page"] { color: var(--texto-suave); }
+
+/* ---------- Títulos de pantalla ---------- */
+.titulo-pagina { margin: 0 0 0.3rem; color: var(--azul); font-size: 1.7rem; }
+.subtitulo { margin: 0 0 1.6rem; color: var(--texto-suave); }
+
+.tarjeta__principal--texto { font-size: 1.25rem; line-height: 1.25; }
+
+/* ---------- Documentos ---------- */
+.lista-documentos { display: flex; flex-direction: column; gap: 1rem; }
+
+.documento {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--dorado);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+.documento__titulo { margin: 0 0 0.3rem; font-size: 1.1rem; color: var(--azul); }
+.documento__descripcion { margin: 0 0 0.4rem; color: var(--texto); }
+.documento__datos { margin: 0; font-size: 0.88rem; color: var(--texto-suave); }
+.documento__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.boton--azul { background: var(--azul); color: var(--blanco); }
+.boton--claro {
+    background: var(--blanco);
+    color: var(--azul);
+    border: 2px solid var(--azul);
+}
+
+@media (min-width: 700px) {
+    .documento { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+/* ---------- Formularios ---------- */
+.formulario {
+    max-width: 480px;
+    padding: 1.4rem;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+.campo { margin-bottom: 1.1rem; }
+.campo label { display: block; margin-bottom: 0.3rem; font-weight: 600; color: var(--azul); }
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="password"] {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    font: inherit;
+    color: var(--texto);
+    background: var(--blanco);
+    border: 1px solid #aab4c1;
+    border-radius: 10px;
+}
+.campo input:focus { outline: 3px solid var(--dorado); outline-offset: 1px; border-color: var(--azul); }
+.ayuda { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--texto-suave); }
+.formulario button { cursor: pointer; border: 0; font: inherit; font-weight: 600; }
+
+/* Campo trampa: fuera de la pantalla, invisible para las personas */
+.campo-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.lista-errores { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.enlace-secundario { margin-top: 1.2rem; }
+
+/* ---------- Menú de usuario (encabezado) ---------- */
+.encabezado__interior { flex-wrap: wrap; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.menu-usuario { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.7rem; }
+.menu-usuario__nombre { font-size: 0.9rem; }
+.menu-usuario__nombre small { color: #d9e2ef; }
+.form-salir { margin: 0; }
+.form-salir button { cursor: pointer; font: inherit; font-weight: 600; }
+
+/* ---------- Etiquetas ---------- */
+.etiqueta {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    vertical-align: middle;
+    color: var(--azul);
+    background: #e8eef6;
+}
+.etiqueta--propio { color: #6b5200; background: #fff1bf; }
+
+/* ---------- Campos de texto largo y de archivo ---------- */
+.campo textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    font: inherit;
+    color: var(--texto);
+    background: var(--blanco);
+    border: 1px solid #aab4c1;
+    border-radius: 10px;
+    resize: vertical;
+}
+.campo textarea:focus { outline: 3px solid var(--dorado); outline-offset: 1px; border-color: var(--azul); }
+.campo input[type="file"] { width: 100%; padding: 0.5rem 0; font: inherit; }
+
+/* ---------- Botón de acción peligrosa y acciones de formulario ---------- */
+.boton--peligro {
+    background: var(--blanco);
+    color: #8a1c1c;
+    border: 2px solid #8a1c1c;
+}
+.boton--peligro:hover { background: #8a1c1c; color: var(--blanco); filter: none; }
+.acciones-formulario { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.formulario .boton--claro { text-align: center; }
+
+/* ---------- Submenú de administración y filtros ---------- */
+.submenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--borde);
+}
+.submenu a {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--azul);
+}
+.submenu a:hover { background: #e8eef6; }
+.submenu .submenu__activo { background: var(--azul); color: var(--blanco); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+.filtros__item {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    background: var(--blanco);
+    color: var(--texto);
+}
+.filtros__item--activo { border-color: var(--azul); background: #e8eef6; font-weight: 700; color: var(--azul); }
+
+/* Etiquetas de estado */
+.etiqueta--ok { color: #1b5e30; background: #dff3e5; }
+.etiqueta--alerta { color: #8a1c1c; background: #fbe5e5; }
+
+/* Formularios de acción dentro de las tarjetas */
+.documento__acciones form { margin: 0; }
+.documento__acciones button.boton { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.documento__acciones button.boton--peligro { border: 2px solid #8a1c1c; }
+.documento__acciones button.boton--claro { border: 2px solid var(--azul); }
+
+/* ---------- Grupos de materias (asignaciones) ---------- */
+.grupo {
+    margin-bottom: 0.7rem;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+.grupo summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    font-weight: 700;
+    color: var(--azul);
+    cursor: pointer;
+}
+.grupo__cuenta { font-size: 0.85rem; font-weight: 600; color: var(--texto-suave); }
+.grupo__lista {
+    display: grid;
+    gap: 0.4rem 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    padding: 0.2rem 1rem 1rem;
+}
+.casilla { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0; cursor: pointer; }
+.casilla input { width: 1.15rem; height: 1.15rem; accent-color: var(--azul); }
+
+/* ---------- Formularios en línea (renombrar / agregar) ---------- */
+.form-linea { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.form-linea input[type="text"] {
+    flex: 1 1 200px;
+    max-width: 320px;
+    padding: 0.5rem 0.7rem;
+    font: inherit;
+    border: 1px solid #aab4c1;
+    border-radius: 10px;
+}
+.form-linea input[type="text"]:focus { outline: 3px solid var(--dorado); outline-offset: 1px; border-color: var(--azul); }
+.form-linea button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.form-linea button.boton--claro { border: 2px solid var(--azul); }
+.form-linea--agregar { margin: 0.8rem 0 1.4rem; }
+.grupo__cuerpo { padding: 0.2rem 1rem 1rem; }
+.grupo__cuerpo .documento { margin-bottom: 0.8rem; }
+
+/* ---------- Selector dentro de formularios en línea ---------- */
+.form-linea label { align-self: center; font-weight: 600; color: var(--azul); }
+.form-linea select {
+    flex: 1 1 220px;
+    max-width: 340px;
+    padding: 0.5rem 0.7rem;
+    font: inherit;
+    background: var(--blanco);
+    border: 1px solid #aab4c1;
+    border-radius: 10px;
+}
+.form-linea select:focus { outline: 3px solid var(--dorado); outline-offset: 1px; border-color: var(--azul); }
+
+/* ---------- Paginación ---------- */
+.paginacion { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+
+/* ---------- Campos numéricos y selectores dentro de .campo ---------- */
+.campo input[type="number"],
+.campo select {
+    width: 100%;
+    max-width: 360px;
+    padding: 0.7rem 0.8rem;
+    font: inherit;
+    color: var(--texto);
+    background: var(--blanco);
+    border: 1px solid #aab4c1;
+    border-radius: 10px;
+}
+.campo input[type="number"]:focus,
+.campo select:focus { outline: 3px solid var(--dorado); outline-offset: 1px; border-color: var(--azul); }
+code { padding: 0.05rem 0.35rem; background: #eef1f5; border-radius: 5px; font-size: 0.9em; }
+
+/* ---------- Enlace "Mi cuenta" en el encabezado ---------- */
+.menu-usuario a.menu-usuario__nombre { color: var(--blanco); text-decoration: none; }
+.menu-usuario a.menu-usuario__nombre:hover { text-decoration: underline; }

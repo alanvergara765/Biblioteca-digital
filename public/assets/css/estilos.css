@@ -1,0 +1,157 @@
+/* Archivo: public/assets/css/estilos.css
+   Estilos generales de la Biblioteca Digital Escolar. */
+
+:root {
+    --azul: #1f3a5f;
+    --azul-oscuro: #142840;
+    --dorado: #c9a227;
+    --fondo: #f5f7fa;
+    --blanco: #ffffff;
+    --texto: #1c2430;
+    --texto-suave: #5b6675;
+    --borde: #d9dfe7;
+    --radio: 14px;
+    --sombra: 0 2px 8px rgba(20, 40, 64, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    line-height: 1.55;
+    color: var(--texto);
+    background: var(--fondo);
+}
+
+a { color: var(--azul); }
+
+.contenedor {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.principal { flex: 1; padding-top: 2rem; padding-bottom: 3rem; }
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    background: var(--azul);
+    color: var(--blanco);
+    border-bottom: 4px solid var(--dorado);
+}
+.encabezado__interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+}
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 700;
+}
+.marca__icono { color: var(--dorado); flex-shrink: 0; }
+.marca__texto { font-size: 1.05rem; line-height: 1.2; }
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--dorado);
+    color: var(--azul-oscuro);
+}
+.boton--borde {
+    background: transparent;
+    color: var(--blanco);
+    border: 2px solid var(--dorado);
+}
+.boton:hover { filter: brightness(1.1); }
+
+/* ---------- Portada ---------- */
+.portada { text-align: center; margin-bottom: 2rem; }
+.portada h1 { margin: 0 0 0.5rem; color: var(--azul); font-size: 1.9rem; }
+.portada p { margin: 0; color: var(--texto-suave); font-size: 1.1rem; }
+.ciclo {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--azul);
+}
+
+/* ---------- Tarjetas (año, división, materia) ---------- */
+.grilla {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);          /* celular: 2 columnas */
+}
+@media (min-width: 600px) {
+    .grilla { grid-template-columns: repeat(3, 1fr); }   /* tablet */
+}
+@media (min-width: 900px) {
+    .grilla { grid-template-columns: repeat(4, 1fr); }   /* computadora */
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+    background: var(--blanco);
+    color: var(--azul);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    transition: transform 0.15s, border-color 0.15s;
+}
+.tarjeta:hover { transform: translateY(-3px); border-color: var(--dorado); }
+.tarjeta__principal { font-size: 2.2rem; font-weight: 800; line-height: 1.1; }
+.tarjeta__secundario { color: var(--texto-suave); font-size: 0.95rem; }
+
+a:focus-visible, .boton:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 2px;
+}
+
+/* ---------- Mensajes (los usaremos más adelante) ---------- */
+.estado-vacio {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--texto-suave);
+    background: var(--blanco);
+    border: 2px dashed var(--borde);
+    border-radius: var(--radio);
+}
+.aviso { padding: 0.8rem 1rem; border-radius: 10px; margin-bottom: 1rem; }
+.aviso--exito { background: #e3f4e8; color: #1b5e30; border: 1px solid #b7dfc3; }
+.aviso--error { background: #fbe5e5; color: #8a1c1c; border: 1px solid #efb7b7; }
+
+/* ---------- Pie ---------- */
+.pie {
+    padding: 1.2rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    border-top: 1px solid var(--borde);
+    background: var(--blanco);
+}

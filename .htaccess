@@ -1,0 +1,8 @@
+# Archivo: .htaccess (raíz del proyecto)
+# No mostrar listados de carpetas cuando no hay un index.
+Options -Indexes
+
+# Archivos que nunca deben descargarse desde el navegador.
+<FilesMatch "\.(sql|md|log|bak|ini|zip)$">
+    Require all denied
+</FilesMatch>

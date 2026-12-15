@@ -1,0 +1,17 @@
+# Claves y configuración local: NUNCA se suben
+app/config/config.local.php
+.env
+.env.*
+.vercel
+
+# Archivos de la escuela guardados en disco (solo XAMPP)
+storage/documentos/*
+storage/backups/*
+!storage/documentos/.gitkeep
+!storage/backups/.gitkeep
+!storage/.htaccess
+
+# Pruebas temporales
+public/probar_*.php
+test.php
+info.php
