@@ -7,8 +7,8 @@
  * En XAMPP este archivo no se usa: Apache abre directamente public/*.php.
  *
  * Seguridad: solo se pueden abrir archivos .php de public/ (y los de sus
- * carpetas admin/ y profesor/) con nombres simples, y archivos .css/.js de
- * public/assets/. Nada más es accesible: ni app/, ni database/, ni storage/.
+ * carpetas admin/ y profesor/) con nombres simples, y archivos .css/.js/.png de
+ * public/assets/ (y el service worker sw.js). Nada más es accesible: ni app/, ni database/, ni storage/.
  */
 declare(strict_types=1);
 
@@ -31,6 +31,27 @@ if (preg_match('#^/assets/(css|js)/([A-Za-z0-9_\-]+)\.(css|js)$#', $ruta, $m) ==
         readfile($archivo);
         exit;
     }
+}
+
+// --- Íconos de la aplicación instalable (solo PNG de public/assets/img/) ---
+if (preg_match('#^/assets/img/([A-Za-z0-9_\-]+)\.png$#', $ruta, $m) === 1) {
+    $archivo = $raiz . '/assets/img/' . $m[1] . '.png';
+    if (is_file($archivo)) {
+        header('Content-Type: image/png');
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: public, max-age=86400');
+        readfile($archivo);
+        exit;
+    }
+}
+
+// --- Service worker de la aplicación instalable ---
+if ($ruta === '/sw.js' && is_file($raiz . '/sw.js')) {
+    header('Content-Type: application/javascript; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
+    header('Cache-Control: no-cache');
+    readfile($raiz . '/sw.js');
+    exit;
 }
 
 // --- Páginas PHP ---

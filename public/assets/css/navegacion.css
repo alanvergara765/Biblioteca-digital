@@ -255,3 +255,11 @@ code { padding: 0.05rem 0.35rem; background: #eef1f5; border-radius: 5px; font-s
 /* ---------- Enlace "Mi cuenta" en el encabezado ---------- */
 .menu-usuario a.menu-usuario__nombre { color: var(--blanco); text-decoration: none; }
 .menu-usuario a.menu-usuario__nombre:hover { text-decoration: underline; }
+
+/* ---- Aviso de "Descargar app" ---- */
+.ayuda-instalar { background: #fff8e1; border-bottom: 1px solid #e6d28a; color: var(--texto); }
+.ayuda-instalar[hidden] { display: none; }
+.ayuda-instalar__interior { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+.ayuda-instalar p { margin: 0; flex: 1 1 18rem; }
+.ayuda-instalar .boton--borde { color: #1f3a5f; border-color: #1f3a5f; }
+#btn-instalar[hidden] { display: none; }

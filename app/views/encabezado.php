@@ -24,9 +24,14 @@ $tituloPagina = isset($titulo)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($tituloPagina) ?></title>
+    <meta name="theme-color" content="#1F3A5F">
+    <link rel="manifest" href="<?= e(url('manifest.php')) ?>">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= e(url('assets/img/icono-192.png')) ?>">
+    <link rel="apple-touch-icon" href="<?= e(url('assets/img/icono-180.png')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/estilos.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/navegacion.css')) ?>">
     <script src="<?= e(url('assets/js/confirmar.js')) ?>" defer></script>
+    <script src="<?= e(url('assets/js/instalar.js')) ?>" data-sw="<?= e(url('sw.js')) ?>" defer></script>
 </head>
 <body>
 
@@ -39,6 +44,7 @@ $tituloPagina = isset($titulo)
             <span class="marca__texto">Biblioteca Digital Escolar</span>
         </a>
         <nav class="menu-usuario">
+            <button class="boton boton--borde" type="button" id="btn-instalar" hidden>Descargar app</button>
 <?php if ($usuarioActual !== null): ?>
 <?php if ($usuarioActual['rol'] === 'profesor'): ?>
             <a class="boton" href="<?= e(url('profesor/index.php')) ?>">Mi panel</a>
@@ -60,6 +66,13 @@ $tituloPagina = isset($titulo)
         </nav>
     </div>
 </header>
+
+<div class="ayuda-instalar" id="ayuda-instalar" role="status" hidden>
+    <div class="contenedor ayuda-instalar__interior">
+        <p id="ayuda-instalar-texto"></p>
+        <button class="boton boton--borde" type="button" id="ayuda-instalar-cerrar">Entendido</button>
+    </div>
+</div>
 
 <main class="contenedor principal">
 <?php if (function_exists('mostrar_flash')) { mostrar_flash(); } ?>
